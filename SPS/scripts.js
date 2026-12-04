@@ -1073,7 +1073,7 @@ function shellHtml(user, segs) {
 
   return '<div class="shell">' +
     '<aside class="sidebar' + (state.sidebarOpen ? ' open' : '') + '" id="sidebar">' +
-    '<div class="sidebar-head"><a class="brand" href="#/app"><img class="logo-mark" src="assets/logo.jpeg" alt="SPS logo"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance</span></span></a>' +
+    '<div class="sidebar-head"><a class="brand" href="#/app"><img class="logo-mark" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS logo"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance</span></span></a>' +
     '<button class="icon-btn no-desktop" data-action="nav-toggle" aria-label="close">' + icon('x', 16) + '</button></div>' +
     '<div class="sidebar-scroll">' + nav + '</div>' +
     '<div class="sidebar-foot">' +
@@ -2326,7 +2326,7 @@ function settingsPage(user) {
       '<div class="row wrap" style="gap:8px"><button class="btn btn-secondary btn-sm" data-action="export-json">' + icon('download', 14) + L('تصدير JSON', 'Export JSON') + '</button>' +
       '<button class="btn btn-danger btn-sm" data-action="restore-defaults">' + icon('refresh', 14) + L('استعادة الإعدادات', 'Restore defaults') + '</button></div>' +
       '<div class="small muted" style="margin-top:10px">' + L('تُستعاد الإعدادات الافتراضية لمساحة العمل، وتبقى بياناتك محفوظة.', 'Workspace settings return to their defaults while your data stays saved.') + '</div>') +
-    '<div class="card card-pad"><div class="row" style="gap:10px"><img class="logo-mark" src="assets/logo.jpeg" alt="SPS logo"><div><div style="font-weight:700">SPS — Smart Performance Sport</div><div class="small muted">' + L('منصة أداء ذكية', 'Performance intelligence') + '</div></div></div>' +
+    '<div class="card card-pad"><div class="row" style="gap:10px"><img class="logo-mark" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS logo"><div><div style="font-weight:700">SPS — Smart Performance Sport</div><div class="small muted">' + L('منصة أداء ذكية', 'Performance intelligence') + '</div></div></div>' +
     '<div class="small muted" style="margin-top:12px;line-height:1.7">' + L('إصدار 1.0 · بيانات مشفّرة · دعم على مدار الساعة. تحليل الأداء، التدريب والتقارير في مساحة عمل واحدة.', 'Version 1.0 · Encrypted data · 24/7 support. Performance analysis, training and reports in one workspace.') + '</div></div>' +
     '</div></div>';
 }
@@ -2335,7 +2335,7 @@ function settingsPage(user) {
 
 function landNav() {
   return '<header class="land-nav"><div class="container-x land-nav-inner">' +
-    '<a class="brand" href="#/"><img class="logo-mark" src="assets/logo.jpeg" alt="SPS logo"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance</span></span></a>' +
+    '<a class="brand" href="#/"><img class="logo-mark" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS logo"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance</span></span></a>' +
     '<nav class="land-links">' +
     '<button class="btn btn-ghost" data-action="scroll-to" data-target="features">' + L('المزايا', 'Features') + '</button>' +
     '<button class="btn btn-ghost" data-action="scroll-to" data-target="how">' + L('كيف يعمل', 'How it works') + '</button>' +
@@ -2408,7 +2408,7 @@ function landingPage() {
     '<div><div class="t-val">12</div><div class="t-lab">' + L('أسبوع تحليل', 'Weeks of data') + '</div></div>' +
     '<div><div class="t-val">24/7</div><div class="t-lab">' + L('دعم فني', 'Support') + '</div></div></div></div>' +
     '<div class="hero-art"><div class="hero-card">' +
-    '<div class="row-between"><div class="row" style="gap:9px"><img class="hero-logo-badge" src="assets/logo.jpeg" alt="SPS"><div><div style="font-weight:700;font-size:13px">' + L('لوحة أداء أمين', 'Amine’s performance') + '</div><div class="tiny muted">' + L('كرة القدم · جناح أيمن', 'Football · Right winger') + '</div></div></div>' + badge(L('جاهز', 'Ready'), 'good') + '</div>' +
+    '<div class="row-between"><div class="row" style="gap:9px"><img class="hero-logo-badge" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS"><div><div style="font-weight:700;font-size:13px">' + L('لوحة أداء أمين', 'Amine’s performance') + '</div><div class="tiny muted">' + L('كرة القدم · جناح أيمن', 'Football · Right winger') + '</div></div></div>' + badge(L('جاهز', 'Ready'), 'good') + '</div>' +
     '<div class="grid g3" style="gap:8px;margin-top:16px">' +
     '<div class="card card-pad" style="padding:10px"><div class="tiny muted">' + L('الأداء', 'Score') + '</div><div style="font-size:20px;font-weight:750">86</div></div>' +
     '<div class="card card-pad" style="padding:10px"><div class="tiny muted">' + L('الجاهزية', 'Readiness') + '</div><div style="font-size:20px;font-weight:750">91%</div></div>' +
@@ -2440,7 +2440,7 @@ function landingPage() {
     '<div class="row wrap" style="gap:8px"><a class="btn btn-primary" href="#/login">' + L('تسجيل الدخول', 'Log in') + '</a><a class="btn btn-secondary" href="#/register">' + t('c.register') + '</a></div>' +
     '</div></div></section></main>' +
     '<footer class="land-footer"><div class="container-x"><div class="cols">' +
-    '<div><div class="brand" style="margin-bottom:10px"><img class="logo-mark" src="assets/logo.jpeg" alt="SPS"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance Sport</span></span></div>' +
+    '<div><div class="brand" style="margin-bottom:10px"><img class="logo-mark" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance Sport</span></span></div>' +
     '<p style="max-width:34ch;line-height:1.7">' + L('منصة تحليل أداء تجمع الفيديو والقياسات والتدريب في مساحة عمل واحدة.', 'A performance platform unifying video, measurement and training in one workspace.') + '</p></div>' +
     '<div><span class="f-title">' + L('المنتج', 'Product') + '</span><ul><li><a href="#/login">' + L('المزايا', 'Features') + '</a></li><li><a href="#/login">' + L('تحليل الفيديو', 'Video analysis') + '</a></li><li><a href="#/login">' + L('المدرب الذكي', 'Coach AI') + '</a></li></ul></div>' +
     '<div><span class="f-title">' + L('الشركة', 'Company') + '</span><ul><li><a href="#/legal/privacy">' + L('الخصوصية', 'Privacy') + '</a></li><li><a href="#/legal/terms">' + L('الشروط', 'Terms') + '</a></li></ul></div>' +
@@ -2451,13 +2451,13 @@ function landingPage() {
 /* ------------------------- public: auth ------------------------- */
 
 function authHeader() {
-  return '<div class="row-between" style="margin-bottom:22px"><a class="brand" href="#/"><img class="logo-mark" src="assets/logo.jpeg" alt="SPS"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance</span></span></a>' +
+  return '<div class="row-between" style="margin-bottom:22px"><a class="brand" href="#/"><img class="logo-mark" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance</span></span></a>' +
     '<div class="row" style="gap:6px"><button class="icon-btn" data-action="lang" title="' + esc(t('c.language')) + '">' + icon('globe', 16) + '</button>' +
     '<button class="icon-btn" data-action="theme" title="' + esc(t('c.theme')) + '">' + icon(state.theme === 'light' ? 'moon' : 'sun', 16) + '</button></div></div>';
 }
 
 function authSide() {
-  return '<aside class="auth-side"><a class="brand" href="#/"><img class="logo-mark" src="assets/logo.jpeg" alt="SPS"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance Sport</span></span></a>' +
+  return '<aside class="auth-side"><a class="brand" href="#/"><img class="logo-mark" src="https://i.ibb.co/bjBSjfxh/logo.png" alt="SPS"><span><span class="brand-name">SPS</span><br><span class="brand-sub">Smart Performance Sport</span></span></a>' +
     '<div><div class="eyebrow" style="margin-bottom:16px">' + L('مساحة الأداء', 'Performance workspace') + '</div>' +
     '<div class="auth-quote">' + L('«البيانات وحدها لا تصنع الأبطال — التفسير الصحيح يفعل.»', '“Data alone does not create champions — the right interpretation does.”') + '</div>' +
     '<p class="muted" style="margin-top:16px;max-width:38ch;font-size:13.5px;line-height:1.7">' + L('منصة واحدة تجمع الذكاء الاصطناعي وعلوم الرياضة والتحليل البصري في مساحة عمل واحدة.', 'One platform unifying AI, sports science and visual analysis in a single workspace.') + '</p></div>' +
