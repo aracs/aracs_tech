@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050914" />
+    <meta
+      name="description"
+      content="Smart Performance Sport (SPS) — AI-powered sports science, video biomechanics, athlete analytics, training programmes and expert coaching. Train Smarter. Analyze Better. Perform Beyond Limits."
+    />
+    <title>SPS — Smart Performance Sport</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpeg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Apply the saved language and theme before first paint.
+      (function () {
+        try {
+          var lang = localStorage.getItem('sps.lang') || 'ar';
+          var theme = localStorage.getItem('sps.theme') || 'dark';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          if (theme === 'light') document.documentElement.classList.add('light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="toast-host" id="toast-host" aria-live="polite"></div>
+    <div id="modal-host"></div>
+    <noscript>
+      <div style="padding: 40px; text-align: center; font-family: sans-serif">
+        SPS needs JavaScript enabled. / يحتاج SPS إلى تفعيل JavaScript.
+      </div>
+    </noscript>
+    <script src="scripts.js"></script>
+  </body>
+</html>
