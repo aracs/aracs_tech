@@ -2,27 +2,88 @@
 // Set dynamic year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Mobile Menu Logic
-const btn = document.getElementById('mobile-menu-btn');
-const menu = document.getElementById('mobile-menu');
-const icon = btn.querySelector('i');
+// Menu: a panel slides in from the right on phones, a sheet drops from the top on large screens (markup #mnav in index.html, styles in styles.css)
+(function () {
+	const btn = document.getElementById('mobile-menu-btn');
+	const root = document.getElementById('mnav');
+	if (!btn || !root) return;
+	const panel = document.getElementById('mnav-panel');
+	const closeBtn = root.querySelector('.mnav-close');
+	const links = Array.from(root.querySelectorAll('.mnav-link'));
+	const html = document.documentElement;
+	const sheet = window.matchMedia('(min-width: 1024px)'); // large screens: the menu is a top sheet
+	let isOpen = false;
 
-btn.addEventListener('click', () => {
-	menu.classList.toggle('hidden');
-	if(menu.classList.contains('hidden')){
-		icon.classList.replace('ph-x', 'ph-list');
-	} else {
-		icon.classList.replace('ph-list', 'ph-x');
-	}
-});
-
-// Close menu on link tap (mobile)
-menu.querySelectorAll('a').forEach(link => {
-	link.addEventListener('click', () => {
-		menu.classList.add('hidden');
-		icon.classList.replace('ph-x', 'ph-list');
+	// While the menu is up, the page behind it can't take focus
+	const lockPage = (on) => Array.from(document.body.children).forEach((el) => {
+		if (el !== root) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
 	});
-});
+	// Highlight the section the visitor is currently reading
+	const markActive = () => {
+		let current = null;
+		links.forEach((a) => {
+			const sec = document.getElementById((a.getAttribute('href') || '').slice(1));
+			if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) current = a;
+		});
+		links.forEach((a) => {
+			a.classList.toggle('is-active', a === current);
+			if (a === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+		});
+	};
+	function open() {
+		if (isOpen) return;
+		isOpen = true;
+		markActive();
+		root.classList.add('is-open');
+		root.setAttribute('aria-hidden', 'false');
+		html.classList.add('menu-open');
+		btn.setAttribute('aria-expanded', 'true');
+		lockPage(true);
+		setTimeout(() => { if (isOpen) closeBtn.focus({ preventScroll: true }); }, 450);
+	}
+	function close(restoreFocus) {
+		if (!isOpen) return;
+		isOpen = false;
+		root.classList.remove('is-open');
+		root.setAttribute('aria-hidden', 'true');
+		html.classList.remove('menu-open');
+		btn.setAttribute('aria-expanded', 'false');
+		lockPage(false);
+		if (restoreFocus !== false) btn.focus({ preventScroll: true });
+	}
+
+	btn.addEventListener('click', () => { if (isOpen) close(); else open(); });
+	closeBtn.addEventListener('click', () => close());
+	root.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => close(false)));
+	// Section links close the menu; the page then scrolls to the section as usual
+	root.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => close(false)));
+	// Hand over to the FAQ assistant once the menu is out of the way
+	root.querySelector('[data-assistant]').addEventListener('click', () => {
+		close(false);
+		setTimeout(() => { const l = document.getElementById('bot-launcher'); if (l) l.click(); }, 380);
+	});
+
+	document.addEventListener('keydown', (e) => {
+		if (!isOpen) return;
+		if (e.key === 'Escape') { close(); return; }
+		if (e.key !== 'Tab') return;
+		const f = Array.from(panel.querySelectorAll('a[href], button')).filter((el) => el.offsetParent !== null);
+		if (!f.length) return;
+		const first = f[0], last = f[f.length - 1];
+		if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+		else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+	});
+	// Swipe the panel toward the edge it came from to dismiss it (right on phones, up on large screens)
+	let sx = 0, sy = 0, tracking = false;
+	panel.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true; }, { passive: true });
+	panel.addEventListener('touchmove', (e) => {
+		if (!tracking) return;
+		const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+		const away = sheet.matches ? (-dy > 70 && -dy > Math.abs(dx) * 1.6) : (dx > 70 && dx > Math.abs(dy) * 1.6);
+		if (away) { tracking = false; close(); }
+	}, { passive: true });
+	panel.addEventListener('touchend', () => { tracking = false; }, { passive: true });
+})();
 
 // Navbar Scroll Effect for clear readability
 const navbar = document.getElementById('navbar');
@@ -1454,8 +1515,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 	if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
 	if (reduceMotion) { skipBtn.style.display = 'none'; ideEl.classList.add('hide'); time = 2; goLive(true); skipBtn.style.display = 'none'; draw(); }
 	else { renderIde(0); say('Project ARACS', 'Writing launch.ts'); if (statEl) statEl.textContent = 'BOOT'; }
-	if ('IntersectionObserver' in window) new IntersectionObserver((en) => { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.05 }).observe(root);
-	else start();
+	const arm = () => {
+		if ('IntersectionObserver' in window) new IntersectionObserver((en) => { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.05 }).observe(root);
+		else start();
+	};
+	// The opening reveal (top of index.html) holds the hero; the build intro starts as the curtain opens
+	if (document.documentElement.classList.contains('intro-hold')) window.addEventListener('aracs:reveal', arm, { once: true });
+	else arm();
 })();
 
 /* =====================================================
