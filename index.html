@@ -7,6 +7,27 @@
     <meta name="description" content="ARACS Technologies delivers end-to-end solutions in development and prototyping — from Arduino, ESP32 and Raspberry Pi hardware to scalable cloud deployments.">
     <meta name="theme-color" content="#0D2133">
 
+    <!-- Opening reveal: decided before first paint. Plays on every load (including #section links); skipped only for visitors who prefer reduced motion. -->
+    <script>
+        (function () {
+            try {
+                var d = document.documentElement;
+                var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!calm) {
+                    d.classList.add('intro-on', 'intro-hold');
+                    // Safety net: never leave a visitor behind the curtain if anything goes wrong
+                    setTimeout(function () {
+                        var el = document.getElementById('intro');
+                        if (el) el.remove();
+                        d.classList.remove('intro-on');
+                        if (d.classList.contains('intro-hold')) { d.classList.remove('intro-hold'); window.dispatchEvent(new Event('aracs:reveal')); }
+                    }, 8000);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preload" as="image" href="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png">
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png">
 
@@ -49,10 +70,89 @@
 </head>
 <body class="font-sans text-brand-navy bg-brand-light antialiased selection:bg-brand-lightTeal selection:text-white">
 
+    <!-- Opening reveal (plays on every load; see the head script and the "Opening reveal" block in styles.css).
+         A bus of traces carries a signal into the ARACS chip, the chip powers on, then the screen is cut open along the line. -->
+    <div class="intro" id="intro">
+        <div class="intro-half intro-top" aria-hidden="true">
+            <div class="intro-stage">
+                <div class="intro-side intro-l">
+                    <div class="intro-lines"><i style="--n:0;--y:-36px"></i><i style="--n:1;--y:-18px"></i><i style="--n:2;--y:0px"></i><i style="--n:3;--y:18px"></i><i style="--n:4;--y:36px"></i></div>
+                    <svg class="intro-jog" viewBox="0 0 72 80" fill="none" aria-hidden="true"><path pathLength="1" style="--n:0" d="M0 4 H10 L30 24 H72"/><path pathLength="1" style="--n:1" d="M0 22 H10 L20 32 H72"/><path pathLength="1" style="--n:2" d="M0 40 H72"/><path pathLength="1" style="--n:3" d="M0 58 H10 L20 48 H72"/><path pathLength="1" style="--n:4" d="M0 76 H10 L30 56 H72"/><circle style="--n:0" cx="70.5" cy="24" r="2"/><circle style="--n:1" cx="70.5" cy="32" r="2"/><circle style="--n:2" cx="70.5" cy="40" r="2"/><circle style="--n:3" cx="70.5" cy="48" r="2"/><circle style="--n:4" cx="70.5" cy="56" r="2"/></svg>
+                </div>
+                <div class="intro-chip">
+                    <span class="intro-pin"></span>
+                    <img class="intro-logo" src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="" width="60" height="60" onerror="this.style.visibility='hidden'">
+                    <span class="intro-name"><b class="intro-word"><i style="--k:0">A</i><i style="--k:1">R</i><i style="--k:2">A</i><i style="--k:3">C</i><i style="--k:4">S</i></b><em>Technologies</em></span>
+                </div>
+                <div class="intro-side intro-r">
+                    <svg class="intro-jog" viewBox="0 0 72 80" fill="none" aria-hidden="true"><path pathLength="1" style="--n:0" d="M0 4 H10 L30 24 H72"/><path pathLength="1" style="--n:1" d="M0 22 H10 L20 32 H72"/><path pathLength="1" style="--n:2" d="M0 40 H72"/><path pathLength="1" style="--n:3" d="M0 58 H10 L20 48 H72"/><path pathLength="1" style="--n:4" d="M0 76 H10 L30 56 H72"/><circle style="--n:0" cx="70.5" cy="24" r="2"/><circle style="--n:1" cx="70.5" cy="32" r="2"/><circle style="--n:2" cx="70.5" cy="40" r="2"/><circle style="--n:3" cx="70.5" cy="48" r="2"/><circle style="--n:4" cx="70.5" cy="56" r="2"/></svg>
+                    <div class="intro-lines"><i style="--n:0;--y:-36px"></i><i style="--n:1;--y:-18px"></i><i style="--n:2;--y:0px"></i><i style="--n:3;--y:18px"></i><i style="--n:4;--y:36px"></i></div>
+                </div>
+            </div>
+            <span class="intro-hud intro-hud-tl">ARACS-PCB &middot; REV A</span>
+        </div>
+        <div class="intro-half intro-bot" aria-hidden="true">
+            <span class="intro-hud intro-hud-bl"><span class="intro-st"><span><u>01</u> signal in</span><span><u>02</u> power on</span><span><u>03</u> signal out</span><span><u>04</u> live</span></span></span>
+            <span class="intro-hud intro-hud-br">end-to-end solutions</span>
+        </div>
+        <button type="button" class="intro-skip" id="intro-skip">Skip</button>
+    </div>
+    <script>
+        (function () {
+            var root = document.getElementById('intro');
+            if (!root) return;
+            var d = document.documentElement;
+            if (!d.classList.contains('intro-on')) { root.remove(); return; }
+
+            // The lockup is cut in half by the seam, so the bottom half gets its own copy of the stage
+            var top = root.querySelector('.intro-top'), bot = root.querySelector('.intro-bot');
+            bot.insertBefore(top.querySelector('.intro-stage').cloneNode(true), bot.firstChild);
+
+            var timers = [], opened = false, done = false;
+            var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+            // Keyboard focus stays out of the page while the curtain is down
+            var lock = function (on) {
+                [].forEach.call(document.body.children, function (el) {
+                    if (el !== root) { on ? el.setAttribute('inert', '') : el.removeAttribute('inert'); }
+                });
+            };
+            // Hand the hero its entrance (text rises, circuit board starts building)
+            var release = function () {
+                if (!d.classList.contains('intro-hold')) return;
+                d.classList.remove('intro-hold');
+                window.dispatchEvent(new Event('aracs:reveal'));
+            };
+            var finish = function () {
+                if (done) return;
+                done = true;
+                timers.forEach(clearTimeout);
+                release();
+                d.classList.remove('intro-on');
+                lock(false);
+                root.remove();
+            };
+            var open = function (fast) {
+                if (opened) return;
+                opened = true;
+                root.classList.add('is-split');
+                if (fast) root.classList.add('is-fast');
+                later(release, fast ? 60 : 280);
+                later(finish, fast ? 700 : 1150);
+            };
+
+            // (the rest of the page is still being parsed when this runs, so lock once it is in)
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (!done) lock(true); });
+            else lock(true);
+            later(function () { open(false); }, 2050);
+            root.addEventListener('click', function () { open(true); });
+            document.addEventListener('keydown', function (e) { if (!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(true); } });
+        })();
+    </script>
+
     <!-- Header / Navbar -->
     <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-xl bg-white/90 border-b border-gray-100" id="navbar">
         <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
-            <div class="flex justify-between items-center h-20 lg:h-24">
+            <div class="flex justify-between items-center h-[72px] lg:h-20">
 
                 <a href="#" class="flex-shrink-0 flex items-center gap-3.5 group cursor-pointer">
                     <img src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="ARACS Logo" class="w-10 h-10 lg:w-[46px] lg:h-[46px] transform group-hover:scale-105 transition-transform duration-300 object-contain">
@@ -72,25 +172,71 @@
                     </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="lg:hidden flex items-center">
-                    <button id="mobile-menu-btn" aria-label="Toggle menu" class="p-2 text-brand-navy hover:text-brand-teal transition-colors">
+                <!-- Menu button (phones: panel from the right, large screens: sheet from the top) -->
+                <div class="flex items-center lg:ml-8">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav-panel" class="p-2 lg:p-2.5 lg:rounded-full lg:border lg:border-brand-navy/15 lg:hover:border-brand-teal text-brand-navy hover:text-brand-teal transition-colors">
                         <i class="ph ph-list text-3xl"></i>
                     </button>
                 </div>
             </div>
         </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-2xl absolute w-full left-0 origin-top transform transition-all">
-            <div class="px-6 py-8 flex flex-col space-y-4">
-                <a href="#services" class="text-lg font-medium text-brand-navy hover:text-brand-teal border-b border-gray-50 pb-4">Services</a>
-                <a href="#process" class="text-lg font-medium text-brand-navy hover:text-brand-teal border-b border-gray-50 pb-4">Process</a>
-                <a href="#values" class="text-lg font-medium text-brand-navy hover:text-brand-teal border-b border-gray-50 pb-4">Values</a>
-                <a href="#contact" class="mt-4 py-4 text-center text-lg font-semibold bg-brand-blue text-white rounded-xl hover:bg-brand-teal transition-colors">Get Started</a>
-            </div>
-        </div>
     </nav>
+
+    <!-- Menu: on phones a panel slides in from the right, on large screens a sheet drops from the top. The page behind darkens and blurs; brand-coloured layers arrive first.
+         Outside the nav on purpose (the nav's backdrop-filter would trap a fixed child). Styles: "Mobile menu" in styles.css. Logic: top of main.js. -->
+    <div id="mnav" class="mnav" aria-hidden="true">
+        <div class="mnav-scrim" data-close></div>
+        <i class="mnav-layer mnav-l1"></i><i class="mnav-layer mnav-l2"></i><i class="mnav-layer mnav-l3"></i>
+        <aside id="mnav-panel" class="mnav-panel" role="dialog" aria-modal="true" aria-label="Menu">
+
+            <div class="mnav-head mnav-in" style="--i:0">
+                <a href="#" class="mnav-brand" data-close aria-label="ARACS Technologies, back to top">
+                    <img src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="" width="40" height="40">
+                    <span><b>ARACS</b><em>Technologies</em></span>
+                </a>
+                <button type="button" class="mnav-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+            </div>
+
+            <div class="mnav-body">
+            <div class="mnav-col mnav-col-a">
+            <p class="mnav-lbl mnav-in" style="--i:0">Explore</p>
+            <nav aria-label="Sections">
+                <a href="#services" class="mnav-link mnav-in" style="--i:1"><span class="mnav-num">01</span><span><span class="mnav-t">Services</span><span class="mnav-h">10 capabilities, from chip to cloud</span></span><i class="ph ph-arrow-up-right"></i></a>
+                <a href="#process" class="mnav-link mnav-in" style="--i:2"><span class="mnav-num">02</span><span><span class="mnav-t">Process</span><span class="mnav-h">11 steps, from idea to growth</span></span><i class="ph ph-arrow-up-right"></i></a>
+                <a href="#values" class="mnav-link mnav-in" style="--i:3"><span class="mnav-num">03</span><span><span class="mnav-t">Values</span><span class="mnav-h">How we think and work</span></span><i class="ph ph-arrow-up-right"></i></a>
+                <a href="#contact" class="mnav-link mnav-in" style="--i:4"><span class="mnav-num">04</span><span><span class="mnav-t">Contact</span><span class="mnav-h">Send us your project inquiry</span></span><i class="ph ph-arrow-up-right"></i></a>
+            </nav>
+            </div>
+
+            <div class="mnav-col mnav-col-b">
+            <a href="#contact" class="mnav-cta mnav-in" style="--i:5">Start your project <i class="ph ph-arrow-right"></i></a>
+
+            <p class="mnav-lbl mnav-in" style="--i:6">Talk to us directly</p>
+            <div class="mnav-direct mnav-in" style="--i:6">
+                <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i>WhatsApp</a>
+                <a href="tel:+213550044008"><i class="ph ph-phone"></i>Call</a>
+                <a href="mailto:aracstechnologies@gmail.com"><i class="ph ph-envelope"></i>Email</a>
+            </div>
+
+            <button type="button" class="mnav-ask mnav-in" style="--i:7" data-assistant>
+                <span class="mnav-ask-ic"><i class="ph ph-chat-circle-dots"></i></span>
+                <span><span class="mnav-t">Ask the assistant</span><span class="mnav-h">Instant answers on services, process and hardware</span></span>
+                <i class="ph ph-arrow-right"></i>
+            </button>
+
+            <div class="mnav-social mnav-in" style="--i:8">
+                <a href="https://www.linkedin.com/in/aracs-technologies-646984419/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="https://www.instagram.com/aracstech" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61591379255784" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+                <a href="https://www.github.com/aracs" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+            </div>
+
+            </div>
+            </div>
+
+            <p class="mnav-foot mnav-in" style="--i:9">From chip to cloud <span>&middot;</span> end-to-end solutions</p>
+        </aside>
+    </div>
 
     <!-- Hero -->
     <section class="hero-pattern min-h-screen flex flex-col justify-center pt-28 lg:pt-32 pb-0 overflow-hidden">
@@ -135,7 +281,7 @@
             </div>
 
             <!-- Hero Visual: a living circuit board (one canvas, drawn and animated in main.js) -->
-            <div class="flex justify-center lg:justify-end rise rise-2">
+            <div class="flex justify-center lg:justify-end rise rise-2 relative lg:-top-8">
                 <div id="hero-pcb" class="pcb relative w-full max-w-[640px]">
                     <div class="absolute inset-[6%] bg-brand-teal rounded-full mix-blend-screen filter blur-[110px] opacity-20 animate-pulse-slow"></div>
 
@@ -226,7 +372,7 @@
             </div>
 
             <!-- Your stack: fills as capabilities are ticked -->
-            <div id="stack-bar" class="sticky top-[5.5rem] lg:top-28 z-30 mb-10">
+            <div id="stack-bar" class="sticky top-20 lg:top-24 z-30 mb-10">
                 <div class="rounded-2xl bg-white/95 backdrop-blur border border-gray-200 shadow-lg px-4 sm:px-5 py-3 flex flex-wrap items-center gap-3">
                     <div class="flex items-center gap-2 text-brand-navy font-semibold">
                         <i class="ph ph-stack text-xl text-brand-teal"></i>
