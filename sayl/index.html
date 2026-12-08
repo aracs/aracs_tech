@@ -3210,7 +3210,7 @@
         name: "SAYL",
         short_name: "SAYL",
         description: "SAYL - Souk Ahras Young Leaders platform to organize the work between the leaders of Souk Ahras. Developed by @aracstech.",
-        start_url: "./sayl.html",
+        start_url: "./index.html",
         scope: "./",
         display: "standalone",
         background_color: "#f6f8f7",
@@ -3235,7 +3235,7 @@
         const CACHE = 'sayl-shell-v1';
         self.addEventListener('install', (e) => {
           self.skipWaiting();
-          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './sayl.html', 'https://i.ibb.co/gbVCbN9r/Sans-titre-1.png']).catch(()=>{})));
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', 'https://i.ibb.co/gbVCbN9r/Sans-titre-1.png']).catch(()=>{})));
         });
         self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
         self.addEventListener('fetch', (e) => {
