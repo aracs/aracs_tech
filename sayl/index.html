@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -16,8 +16,8 @@
   <meta name="twitter:description" content="SAYL - Souk Ahras Young Leaders platform to organize the work between the leaders of Souk Ahras. Developed by @aracstech." />
   <meta name="twitter:image" content="https://i.ibb.co/G314fLS9/Sans-titre.png" />
   <title>SAYL</title>
-  <link rel="icon" type="image/png" href="https://i.ibb.co/6R6j7t3M/SAYL-logo.png" />
-  <link rel="apple-touch-icon" href="https://i.ibb.co/6R6j7t3M/SAYL-logo.png" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/gbVCbN9r/Sans-titre-1.png" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/gbVCbN9r/Sans-titre-1.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -3216,8 +3216,8 @@
         background_color: "#f6f8f7",
         theme_color: "#1f6f78",
         icons: [
-          { src: "https://i.ibb.co/6R6j7t3M/SAYL-logo.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
-          { src: "https://i.ibb.co/6R6j7t3M/SAYL-logo.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          { src: "https://i.ibb.co/gbVCbN9r/Sans-titre-1.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: "https://i.ibb.co/gbVCbN9r/Sans-titre-1.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
         ]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
@@ -3235,7 +3235,7 @@
         const CACHE = 'sayl-shell-v1';
         self.addEventListener('install', (e) => {
           self.skipWaiting();
-          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './sayl.html', 'https://i.ibb.co/6R6j7t3M/SAYL-logo.png']).catch(()=>{})));
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './sayl.html', 'https://i.ibb.co/gbVCbN9r/Sans-titre-1.png']).catch(()=>{})));
         });
         self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
         self.addEventListener('fetch', (e) => {
