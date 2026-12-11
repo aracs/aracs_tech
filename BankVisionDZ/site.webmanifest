@@ -1,0 +1,25 @@
+{
+  "name": "Bank Vision DZ",
+  "short_name": "Bank Vision",
+  "description": "Browser-based banking performance management and analysis — KPIs, branches, goals and reports. Developed by @aracstech.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061722",
+  "theme_color": "#0b2233",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

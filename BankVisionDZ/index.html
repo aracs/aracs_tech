@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bank Vision DZ — a browser-based banking performance platform for KPIs, branches, goals and reports. Developed by @aracstech.">
+  <meta name="author" content="Aracs Tech — @aracstech">
+  <meta name="theme-color" content="#0b2233">
+  <meta name="application-name" content="Bank Vision DZ">
+  <meta name="apple-mobile-web-app-title" content="Bank Vision DZ">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Social sharing preview: replace og:image / twitter:image with the absolute URL after deploying -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bank Vision DZ">
+  <meta property="og:title" content="Bank Vision DZ — Banking Performance Management">
+  <meta property="og:description" content="Every branch. Every metric. One clear view. A browser-based banking performance platform for KPIs, branches, goals and reports. Developed by @aracstech.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bank Vision DZ — one clear view of banking performance. Developed by @aracstech.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bank Vision DZ — Banking Performance Management">
+  <meta name="twitter:description" content="Every branch. Every metric. One clear view. A browser-based banking performance platform. Developed by @aracstech.">
+  <meta name="twitter:image" content="og-image.png">
+  <meta name="twitter:image:alt" content="Bank Vision DZ — one clear view of banking performance.">
+  <meta name="twitter:creator" content="@aracstech">
+  <meta name="twitter:site" content="@aracstech">
+
+  <title>Bank Vision DZ — Performance Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-components.css">
+  <link rel="stylesheet" href="styles-extra.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-bg" aria-hidden="true"></div>
+    <div class="login-grid" aria-hidden="true"></div>
+    <div class="login-glow glow-a" aria-hidden="true"></div>
+    <div class="login-glow glow-b" aria-hidden="true"></div>
+
+    <div class="login-topbar">
+      <span class="login-status"><span class="status-dot"></span><span data-i18n="loginSecure">Local demo session</span></span>
+      <button type="button" class="login-lang" id="loginLang" aria-label="Switch language"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span id="loginLangLabel">العربية</span></button>
+    </div>
+
+    <div class="login-card">
+      <aside class="login-visual">
+        <div class="login-brand">
+          <span class="logo-frame"><img src="logo.png" alt="Bank Vision DZ logo" class="login-logo"></span>
+          <div>
+            <div class="brand-name">BANK VISION <span>DZ</span></div>
+            <div class="brand-sub" data-i18n="tagline">Banking Performance Management &amp; Analysis</div>
+          </div>
+        </div>
+
+        <div class="login-showcase">
+          <span class="eyebrow"><span class="pulse-dot"></span><span data-i18n="loginShowEyebrow">Performance intelligence</span></span>
+          <h1 class="showcase-title" data-i18n="loginShowTitle">Every branch. Every metric. One clear view.</h1>
+          <p class="showcase-sub" data-i18n="loginShowSub">The performance command centre for analysts, branch leaders and executives — calm, precise and always in scope.</p>
+
+          <div class="login-preview" aria-hidden="true">
+            <div class="preview-head">
+              <div>
+                <span class="preview-kicker" data-i18n="loginPreviewLabel">Net performance index</span>
+                <b>+18.4%</b>
+              </div>
+              <span class="preview-badge">YTD</span>
+            </div>
+            <svg class="preview-chart" viewBox="0 0 440 120" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="bvLoginArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4fe0d4" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#4fe0d4" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="preview-gridlines">
+                <line x1="0" y1="24" x2="440" y2="24"/>
+                <line x1="0" y1="56" x2="440" y2="56"/>
+                <line x1="0" y1="88" x2="440" y2="88"/>
+              </g>
+              <path class="preview-area" d="M0 98 C 34 94 48 78 78 80 S 128 94 158 70 S 214 42 252 52 S 316 36 356 26 S 404 18 440 10 L440 120 L0 120 Z" fill="url(#bvLoginArea)"/>
+              <path class="preview-line" d="M0 98 C 34 94 48 78 78 80 S 128 94 158 70 S 214 42 252 52 S 316 36 356 26 S 404 18 440 10" fill="none"/>
+              <circle class="preview-dot" cx="440" cy="10" r="4.5"/>
+            </svg>
+            <div class="preview-kpis">
+              <div><span data-i18n="loginPreviewAchieved">Achieved</span><b>92.6%</b></div>
+              <div><span data-i18n="loginPreviewTarget">Target</span><b>95.0%</b></div>
+              <div><span data-i18n="loginPreviewRisk">At risk</span><b class="warn">3</b></div>
+            </div>
+          </div>
+
+          <ul class="login-features">
+            <li>
+              <span class="feature-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+              <div><b data-i18n="loginFeatData">Unified data</b><small data-i18n="loginFeatDataSub">Records, operations and validation in one place.</small></div>
+            </li>
+            <li>
+              <span class="feature-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></span>
+              <div><b data-i18n="loginFeatKpi">Live KPI intelligence</b><small data-i18n="loginFeatKpiSub">Targets, achievement and trends computed instantly.</small></div>
+            </li>
+            <li>
+              <span class="feature-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div><b data-i18n="loginFeatSecure">Role-aware security</b><small data-i18n="loginFeatSecureSub">Scoped access and a complete local audit trail.</small></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="login-metrics">
+          <div><b>65+</b><span data-i18n="loginMetricRecords">records</span></div>
+          <div><b>14</b><span data-i18n="loginMetricKpis">KPIs</span></div>
+          <div><b>6</b><span data-i18n="loginMetricBranches">branches</span></div>
+        </div>
+
+        <div class="login-visual-foot"><span class="dot ok"></span><span data-i18n="simDisclaimer">Simulation environment — no real banking data</span><span class="login-visual-ver">v1.0</span></div>
+      </aside>
+
+      <section class="login-form-panel">
+        <div id="loginPanel">
+          <div class="login-head">
+            <span class="login-kicker"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="loginKicker">Secure access</span></span>
+            <h2 data-i18n="loginTitle">Welcome back</h2>
+            <p data-i18n="loginSub">Sign in to the performance intelligence platform</p>
+          </div>
+
+          <form id="loginForm" autocomplete="off">
+            <label class="field">
+              <span data-i18n="username">Username</span>
+              <div class="input-with-ico">
+                <svg class="ico input-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="loginUser" name="username" required placeholder="e.g. admin" autocomplete="username">
+              </div>
+            </label>
+            <label class="field">
+              <span data-i18n="password">Password</span>
+              <div class="pass-wrap">
+                <input type="password" id="loginPass" name="password" required placeholder="••••••••" autocomplete="current-password">
+                <button type="button" class="pass-eye" id="togglePass" aria-label="Show password" title="Show password"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </label>
+            <div id="loginError" class="login-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg"><span data-i18n="signIn">Sign in</span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+          </form>
+
+          <div class="login-switch">
+            <span data-i18n="loginNewHere">New to the platform?</span>
+            <button type="button" class="link-btn login-switch-btn" data-action="show-signup">
+              <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+              <span data-i18n="loginCreateAccount">Create an account</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="signupPanel" class="hidden">
+          <div class="login-head signup-head">
+            <span class="login-kicker"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg><span data-i18n="loginSignupKicker">Self-service access</span></span>
+            <h2 data-i18n="loginSignupTitle">Create your account</h2>
+            <p data-i18n="loginSignupSub">Choose your role, set a password and start exploring immediately.</p>
+          </div>
+
+          <form id="signupForm" autocomplete="off" novalidate>
+            <div class="signup-grid">
+              <label class="field signup-full">
+                <span data-i18n="loginFullName">Full name</span>
+                <input type="text" id="suName" name="name" required placeholder="e.g. Amine Saadi" data-i18n-ph="loginFullNamePh" autocomplete="name">
+              </label>
+              <label class="field">
+                <span data-i18n="username">Username</span>
+                <input type="text" id="suUser" name="username" required placeholder="e.g. amine" autocomplete="username">
+              </label>
+              <label class="field">
+                <span data-i18n="loginEmailOpt">Email (optional)</span>
+                <input type="email" id="suEmail" name="email" placeholder="you@bankvision.dz" autocomplete="email">
+              </label>
+              <label class="field">
+                <span data-i18n="password">Password</span>
+                <div class="pass-wrap">
+                  <input type="password" id="suPass" name="password" required placeholder="6+ characters" autocomplete="new-password">
+                  <button type="button" class="pass-eye" id="suEye" aria-label="Show password" title="Show password"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+              </label>
+              <label class="field">
+                <span data-i18n="loginConfirmPass">Confirm password</span>
+                <input type="password" id="suPass2" name="password2" required placeholder="••••••••" autocomplete="new-password">
+              </label>
+              <label class="field">
+                <span data-i18n="loginRole">Role</span>
+                <div class="select-wrap signup-select"><select id="suRole" name="role"></select></div>
+              </label>
+              <label class="field">
+                <span data-i18n="loginBranch">Branch</span>
+                <div class="select-wrap signup-select"><select id="suBranch" name="branch"></select></div>
+              </label>
+            </div>
+            <div id="signupError" class="login-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <span data-i18n="loginCreateBtn">Create account</span>
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+            </button>
+          </form>
+
+          <div class="login-switch">
+            <span data-i18n="loginHaveAccount">Already have an account?</span>
+            <button type="button" class="link-btn login-switch-btn" data-action="show-login"><span data-i18n="signIn">Sign in</span></button>
+          </div>
+
+          <div class="login-local-note signup-note">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="loginSignupNote">Your account is stored only in this browser. No data leaves this device.</span>
+          </div>
+        </div>
+
+        <div class="demo-panel">
+          <div class="demo-head">
+            <span data-i18n="demoAccounts">Demo accounts</span>
+            <button type="button" class="link-btn" id="fillAdmin" data-i18n="useAdmin">Use admin</button>
+          </div>
+          <div id="demoAccounts" class="demo-grid"></div>
+          <p class="hint" data-i18n="demoHint">All data is simulated locally in your browser. Any password from the list works for the matching username.</p>
+        </div>
+
+        <div class="login-local-note">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="loginLocalNote">Runs entirely in your browser — nothing leaves this device.</span>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <button type="button" class="sidebar-toggle" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+
+      <div class="sidebar-brand">
+        <span class="logo-frame sidebar-logo-frame"><img src="logo.png" alt="" class="sidebar-logo"></span>
+        <div class="sidebar-brand-text">
+          <div class="brand-name">BANK VISION <span>DZ</span></div>
+          <div class="brand-mini" data-i18n="simulationBadge">Simulation MVP</div>
+        </div>
+      </div>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-foot">
+        <div class="sys-status"><span class="dot ok"></span><span class="sidebar-foot-label" data-i18n="systemOnline">System online</span></div>
+        <div class="version">v1.0.0 · Browser-only</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" title="Toggle menu"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+        <div class="topbar-title">
+          <div class="crumb"><span data-i18n="workspace">Workspace</span> <span class="crumb-sep">/</span> <span id="crumbPage">Dashboard</span></div>
+          <h2 id="topTitle">Dashboard</h2>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search-box">
+            <span class="search-icon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <input type="search" id="globalSearch" data-i18n-ph="search" placeholder="Search pages, KPIs, branches...">
+            <div id="searchResults" class="search-results hidden"></div>
+          </div>
+          <label class="select-wrap compact org-select">
+            <select id="globalOrg" aria-label="Organization"></select>
+          </label>
+          <label class="select-wrap compact">
+            <select id="globalPeriod" aria-label="Period"></select>
+          </label>
+          <label class="select-wrap compact">
+            <select id="globalBranch" aria-label="Branch"></select>
+          </label>
+          <button type="button" class="icon-btn theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+          <button type="button" class="icon-btn lang-btn" id="langBtn" title="Language" aria-label="Language"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></button>
+          <button type="button" class="icon-btn bell-btn" id="bellBtn" title="Notifications"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="bellCount" class="badge-dot hidden">0</span></button>
+        </div>
+        <div class="user-menu-wrap">
+          <button type="button" class="user-chip" id="userChip">
+            <span class="avatar" id="userAvatar">A</span>
+            <span class="user-meta"><b id="userName">Admin</b><small id="userRole">Administrator</small></span>
+            <span class="chev"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div id="userDropdown" class="user-dropdown hidden">
+            <button type="button" data-action="profile"><span class="dropdown-ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="profile">My profile</span></button>
+            <button type="button" data-action="settings"><span class="dropdown-ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></span><span data-i18n="settings">Settings</span></button>
+            <button type="button" data-action="export-backup"><span class="dropdown-ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span data-i18n="backupData">Backup data</span></button>
+            <button type="button" data-action="restore-backup"><span class="dropdown-ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg></span><span data-i18n="restoreData">Restore data</span></button>
+            <div class="divider"></div>
+            <button type="button" data-action="logout" class="danger-text"><span class="dropdown-ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span data-i18n="logout">Sign out</span></button>
+          </div>
+        </div>
+      </header>
+
+      <main id="pageContent" class="page-content" tabindex="-1"></main>
+    </div>
+    <div id="scrim" class="scrim hidden"></div>
+  </div>
+
+  <footer class="app-watermark" aria-label="Credits">
+    <div class="wm-line">© 2026 Bank Vision DZ | <a class="wm-link" href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer">Aracs Tech</a> | <a class="wm-link" href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener noreferrer">NeoChip Club</a> - All Rights Reserved.</div>
+    <div class="wm-line"><a class="wm-link" href="https://www.instagram.com/aracstech/" target="_blank" rel="noopener noreferrer">@aracstech</a> <span class="wm-sep">|</span> <a class="wm-link" href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer">0550 0440 08</a> <span class="wm-sep">|</span> <a class="wm-link" href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer">www.aracs.tech</a> <span class="wm-sep">|</span> <a class="wm-link" href="mailto:aracstechnologies@gmail.com">aracstechnologies@gmail.com</a><span id="saveStamp" class="wm-save hidden" aria-hidden="true"></span></div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <input type="file" id="backupInput" accept="application/json,.json" class="hidden">
+  <input type="file" id="importInput" accept=".csv,.txt,.xlsx,.xls" class="hidden">
+
+  <script src="icons.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+  <script src="views.js"></script>
+  <script src="admin.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
